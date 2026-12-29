@@ -1,0 +1,1156 @@
+<!--
+    ==========================================================================
+    GUIA DE PUBLICAÇÃO DAS IMAGENS (CMS / SITE)
+    ==========================================================================
+    Suba os arquivos na biblioteca de mídia e substitua os `src` se necessário:
+    - logo.png -> Logo da empresa/marca no topo (ajuste o src em #brand-logo)
+    - 01.PNG   -> Tela inicial do FCAcess destacando o botão "Config"
+    - 02.PNG   -> Tela de Configurações destacando "Configurações locais"
+    - 03.jpg   -> Tela de Configurações de Exibição > Botoeira Virtual
+    - 04.PNG   -> Menu de acesso rápido (F8) > Botoeira Virtual
+    ==========================================================================
+  -->
+<style>
+    :root {
+      --bg: #040c1a;
+      --bg-grid: rgba(56, 189, 248, 0.065);
+      --surface: #09162c;
+      --surface-alt: #0d203e;
+      --text: #e2f1ff;
+      --text-muted: #93b5d6;
+      --border: rgba(56, 189, 248, 0.22);
+      --border-strong: rgba(34, 211, 238, 0.55);
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --primary-soft: rgba(14, 165, 233, 0.16);
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.14);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: #f59e0b;
+      --warn-text: #fde68a;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: #f87171;
+      --danger-text: #fecaca;
+      --shadow: 0 14px 40px rgba(2, 8, 23, 0.65);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 460px at 18% -40px, rgba(14, 165, 233, 0.24), transparent 65%),
+        radial-gradient(760px 420px at 88% 8%, rgba(3, 105, 161, 0.28), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at 50% 25%, #000 30%, transparent 88%);
+      animation: gridDrift 28s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(36px, 36px); }
+    }
+    @keyframes beamSlide {
+      0% { transform: translateX(-130%) skewX(-18deg); }
+      55%, 100% { transform: translateX(300%) skewX(-18deg); }
+    }
+    @keyframes radarRing {
+      0% { transform: scale(0.8); opacity: 0.95; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #22d3ee, #7dd3fc);
+      z-index: 1000;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 22, 44, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 6px 24px rgba(2, 8, 23, 0.35);
+      overflow: hidden;
+    }
+    .topbar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 32%;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.14), transparent);
+      animation: beamSlide 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .brand {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    .brand-logo {
+      height: 32px;
+      width: auto;
+      max-width: 168px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.28));
+    }
+    .brand-badge {
+      position: relative;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.3), rgba(34, 211, 238, 0.16));
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.25);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      position: relative;
+    }
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      animation: radarRing 2.2s infinite;
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      z-index: 20;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .sidebar h2 {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toc-link:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      transform: translateX(3px);
+    }
+    .toc-link.active {
+      background: linear-gradient(90deg, var(--primary-soft), transparent);
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 600;
+      transform: translateX(4px);
+    }
+    .toc-link.active::after {
+      content: "›";
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+
+    .article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+      animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .breadcrumb {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+    .article-header h1 {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .meta span {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .meta span:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    section {
+      margin-bottom: 40px;
+      scroll-margin-top: 86px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px) scale(0.99);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    section:hover .sec-num {
+      transform: rotate(-6deg) scale(1.08);
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
+    }
+    p { margin-bottom: 12px; color: var(--text-muted); }
+    p strong { color: var(--text); }
+
+    .path-box {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      background: #041024;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #7dd3fc;
+      margin: 6px 0 14px;
+      box-shadow: inset 0 0 16px rgba(14, 165, 233, 0.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .path-box:hover {
+      transform: translateX(4px);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.28);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.86em;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--accent);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      animation: floatSoft 3.2s ease-in-out infinite;
+    }
+
+    .alert {
+      padding: 14px 18px;
+      border-radius: 10px;
+      border-left: 4px solid;
+      margin: 18px 0;
+      font-size: 0.95rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .alert:hover {
+      transform: translateX(5px);
+      box-shadow: 0 8px 22px rgba(2, 8, 23, 0.25);
+    }
+    .alert strong { display: block; margin-bottom: 4px; }
+    .alert-info { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+
+    .stepper {
+      position: relative;
+      padding-left: 26px;
+      margin: 18px 0;
+      border-left: 2px dashed rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .step { position: relative; }
+    .step::before {
+      content: attr(data-step);
+      position: absolute;
+      left: -40px;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #041024;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px var(--surface), 0 0 14px rgba(34, 211, 238, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .step:hover::before {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 5px var(--primary-soft), 0 0 20px rgba(34, 211, 238, 0.7);
+    }
+    .step-title { font-weight: 600; color: var(--text); margin-bottom: 6px; }
+
+    .figure {
+      margin: 12px 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #041024;
+      cursor: zoom-in;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+    .figure:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 32px rgba(14, 165, 233, 0.26);
+    }
+    .figure img { display: block; width: 100%; height: auto; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .figure:hover img { transform: scale(1.018); }
+    .figure figcaption {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .zoom-hint {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.2s ease;
+    }
+    .figure:hover .zoom-hint { transform: translateX(3px); }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .note-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .note-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 24px rgba(14, 165, 233, 0.18);
+    }
+    .note-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .note-card:hover .note-icon { transform: scale(1.1) rotate(4deg); }
+    .note-card p { margin: 0; font-size: 0.9rem; color: var(--text); }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      transition: border-color 0.2s ease;
+    }
+    .faq-item.open { border-color: var(--accent); }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-q .chevron { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); color: var(--accent); }
+    .faq-item.open .faq-q .chevron { transform: rotate(180deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .faq-item.open .faq-a { grid-template-rows: 1fr; }
+    .faq-a-inner { overflow: hidden; padding: 0 18px; transition: padding 0.32s ease; }
+    .faq-item.open .faq-a-inner { padding: 0 18px 16px; }
+    .faq-a p { margin: 0; font-size: 0.92rem; }
+
+    #back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #041024;
+      font-weight: 800;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.92);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 90;
+    }
+    #back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    #back-to-top:hover { transform: translateY(-3px) scale(1.06); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 23, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 2000;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; animation: popIn 0.22s ease both; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 16px 48px rgba(14, 165, 233, 0.25);
+    }
+    .lb-caption { color: #e2f1ff; margin-top: 12px; font-size: 0.95rem; text-align: center; }
+    .lb-counter { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; margin-top: 4px; }
+    .lb-close, .lb-nav {
+      position: fixed;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .lb-close:hover, .lb-nav:hover { background: rgba(34, 211, 238, 0.34); transform: scale(1.08); }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .article { padding: 24px 20px; }
+    }
+  
+    /* ===== CAMADA TECH LEVE (só transform/opacity; sem bibliotecas) ===== */
+    #tech-canvas{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55}
+    .cursor-glow{position:fixed;left:0;top:0;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .35s ease;background:radial-gradient(circle,rgba(34,211,238,.13),rgba(14,165,233,.05) 42%,transparent 68%);transform:translate(-50%,-50%)}
+    body.tech-pointer .cursor-glow{opacity:1}
+    .progress-pill{position:fixed;right:18px;top:74px;z-index:120;font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--accent);background:rgba(9,22,44,.82);border:1px solid var(--border-strong);border-radius:999px;padding:5px 10px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(2,8,23,.35)}
+    .article-header h1{background:linear-gradient(92deg,#fff 8%,#bae6fd 38%,var(--accent) 62%,#fff 92%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShine 7s ease-in-out infinite}
+    @keyframes titleShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .sidebar,.article,.note-card{position:relative}
+    .sidebar::before,.article::before,.note-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.13),transparent 65%)}
+    .sidebar:hover::before,.article:hover::before,.note-card:hover::before{opacity:1}
+    .toc-search{width:100%;margin:2px 0 12px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:#041024;color:var(--text);font:inherit;font-size:.86rem;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+    .toc-search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+    .toc-search::placeholder{color:var(--text-muted)}
+    .toc-empty{display:none;color:var(--text-muted);font-size:.84rem;padding:6px 4px}
+    .toc-empty.show{display:block}
+    .toc-link.done{color:#7dd3fc}
+    .toc-link.done::before{content:"✓";font-family:var(--mono);font-weight:800;color:var(--accent);margin-right:7px}
+    section.read .sec-num{background:linear-gradient(135deg,var(--primary),var(--accent));color:#041024;box-shadow:0 0 16px rgba(34,211,238,.4)}
+    .path-box{cursor:pointer}
+    .copy-hint{font-size:.72rem;color:var(--accent);margin-left:10px;opacity:.85}
+    .figure{transform-style:preserve-3d;will-change:transform}
+    .figure::after{content:"";position:absolute;left:0;right:0;top:-18%;height:16%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(125,211,252,.28),transparent);opacity:0}
+    .figure:hover::after{opacity:1;animation:scanLine 1.15s ease-in-out}
+    @keyframes scanLine{to{transform:translateY(760%)}}
+    .note-card{will-change:transform}
+    .tech-toast{position:fixed;left:50%;bottom:26px;z-index:2100;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:rgba(4,16,36,.94);color:var(--text);border:1px solid var(--border-strong);border-radius:999px;padding:9px 16px;font-size:.88rem;font-weight:600;box-shadow:0 14px 36px rgba(2,8,23,.55);transition:opacity .25s ease,transform .25s ease}
+    .tech-toast.show{opacity:1;transform:translate(-50%,0)}
+    .lightbox img{transition:transform .3s ease;cursor:zoom-in}
+    .lightbox img.zoomed{transform:scale(1.65);cursor:zoom-out}
+    @media (pointer:coarse){.cursor-glow{display:none}.progress-pill{top:auto;bottom:76px}}
+    @media print{.topbar,.sidebar,#back-to-top,#progress-bar,#tech-canvas,.cursor-glow,.progress-pill,.zoom-hint{display:none!important}body{background:#fff;color:#111}.layout{display:block;margin:0;padding:0}.article{box-shadow:none;border:0;padding:0}section,.reveal{opacity:1!important;transform:none!important}p{color:#333}}
+
+    @media print{
+      .top-actions{display:none!important}
+      .faq-a{grid-template-rows:1fr!important}.faq-a-inner{padding:0 18px 16px!important}
+      .figure,section,.note-card,.alert{break-inside:avoid}
+      a{color:#0369a1;text-decoration:none}
+    }
+
+
+    /* ===== Correções p/ rodar dentro do CMS (o sistema sobrescreve estilos) ===== */
+    .topbar{position:relative!important;top:auto!important;min-height:0!important;padding:12px 24px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}
+    .brand{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+    .brand-logo{height:34px!important;width:auto!important;max-width:170px!important;object-fit:contain!important;flex:0 0 auto!important;margin:0!important}
+    .brand-badge{display:inline-flex!important;align-items:center!important;gap:7px!important;white-space:nowrap!important}
+    .top-actions{display:flex!important;gap:8px!important;flex:0 0 auto!important;margin:0!important}
+    .layout{width:100%!important;max-width:1180px!important;margin:28px auto!important;padding:0 20px 60px!important;display:grid!important;grid-template-columns:264px minmax(0,1fr)!important;gap:28px!important;align-items:start!important;box-sizing:border-box!important}
+    .sidebar{position:sticky!important;top:20px!important;min-width:0!important;padding:20px!important}
+    .article{min-width:0!important;padding:36px 40px!important}
+    .article-header h1{font-size:clamp(1.65rem,3vw,2.15rem)!important;line-height:1.2!important;margin:0 0 14px!important}
+    .meta{color:var(--text-muted)!important;font-size:.85rem!important}
+    .meta{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:center!important}
+    .meta span{display:inline-flex!important;align-items:center!important;padding:4px 11px!important;border-radius:999px!important}
+    .toc-search{width:100%!important;box-sizing:border-box!important;color:var(--text)!important;background:#041024!important;border:1px solid var(--border)!important;padding:9px 11px!important;margin:2px 0 12px!important}
+    .toc-search::placeholder{color:#93b5d6!important;opacity:1!important}
+    .progress-pill{top:auto!important;bottom:78px!important;right:22px!important}
+    .figure img{width:100%!important;height:auto!important;display:block!important;margin:0!important}
+    section{scroll-margin-top:24px!important}
+    @media (max-width:900px){
+      .layout{grid-template-columns:minmax(0,1fr)!important;padding:0 14px 48px!important}
+      .sidebar{position:static!important}
+      .article{padding:24px 20px!important}
+      .topbar{flex-wrap:wrap!important;padding:12px 16px!important}
+    }
+
+    /* ===== Versão leve p/ CMS: sem partículas, brilho, blur ou animações contínuas ===== */
+    #tech-canvas,.cursor-glow{display:none!important}
+    body::before{animation:none!important}
+    .topbar{backdrop-filter:none!important}
+    .topbar::after{display:none!important}
+    .live-dot::after{animation:none!important;display:none!important}
+    kbd{animation:none!important}
+    .article-header h1{animation:none!important}
+    .sidebar,.article{box-shadow:0 8px 24px rgba(2,8,23,.35)!important;animation:none!important}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .figure,.note-card,.alert,.toc-link,.meta span{transition:none!important}
+    .figure:hover,.note-card:hover,.alert:hover{transform:none!important}
+    .figure::after{display:none!important}
+    .meta span{background:var(--surface-alt)!important;border:1px solid var(--border)!important;color:var(--text-muted)!important}
+    .toc-label{display:block;font-size:.78rem;font-weight:700;color:var(--accent);margin:0 0 6px}
+
+    /* ===== FAQ e zoom funcionando mesmo se o CMS bloquear o script ===== */
+    .figure-link{display:block;text-decoration:none;color:inherit}
+    details.faq-item summary{list-style:none;cursor:pointer}
+    details.faq-item summary::-webkit-details-marker{display:none}
+    details.faq-item[open]{border-color:var(--accent)}
+    details.faq-item[open] .faq-a{grid-template-rows:1fr}
+    details.faq-item[open] .faq-a-inner{padding:0 18px 16px}
+    details.faq-item[open] .faq-q .chevron{transform:rotate(180deg)}
+
+    /* ===== Animação do cabeçalho de volta (leve: só transform/opacity) ===== */
+    .topbar{position:relative!important;overflow:hidden!important}
+    .topbar::after{display:block!important;content:"";position:absolute;inset:0;width:32%;background:linear-gradient(90deg,transparent,rgba(56,189,248,.16),transparent);animation:beamSlide 7.5s ease-in-out infinite;pointer-events:none}
+    .live-dot::after{display:block!important;animation:radarRing 2.2s infinite!important}
+    .brand-logo{animation:logoGlow 4s ease-in-out infinite}
+    @keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(34,211,238,.25))}50%{filter:drop-shadow(0 0 14px rgba(34,211,238,.55))}}
+    @media (prefers-reduced-motion: reduce){.topbar::after,.live-dot::after,.brand-logo{animation:none!important}}
+  </style>
+<div id="progress-bar"></div>
+<canvas id="tech-canvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="progress-pill" id="progress-pill" aria-hidden="true">0%</div>
+<header class="topbar">
+<div class="brand"><img id="brand-logo" class="brand-logo" src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/LOGO" alt="Logo"> <span class="brand-badge"><span class="live-dot"></span>FCAcess</span> Base de Conhecimento</div>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="&Iacute;ndice do artigo">
+<h2>Neste artigo</h2>
+<label class="toc-label" for="toc-search">🔎 Buscar no artigo</label>
+<input class="toc-search" id="toc-search" type="search" placeholder="Buscar no artigo…  ( / )" aria-label="Buscar no artigo">
+<div class="toc-empty" id="toc-empty">Nada encontrado por aqui.</div>
+<ul class="toc-list">
+<li><a class="toc-link active" href="#sec-1" data-target="sec-1">1. O que s&atilde;o Botoeiras Virtuais?</a></li>
+<li><a class="toc-link" href="#sec-2" data-target="sec-2">2. Pr&eacute;-requisitos</a></li>
+<li><a class="toc-link" href="#sec-3" data-target="sec-3">3. Configurando a exibi&ccedil;&atilde;o</a></li>
+<li><a class="toc-link" href="#sec-4" data-target="sec-4">4. Acessando as Botoeiras</a></li>
+<li><a class="toc-link" href="#sec-5" data-target="sec-5">5. Habilita&ccedil;&atilde;o em novas m&aacute;quinas</a></li>
+<li><a class="toc-link" href="#sec-6" data-target="sec-6">6. Observa&ccedil;&otilde;es importantes</a></li>
+<li><a class="toc-link" href="#sec-faq" data-target="sec-faq">Perguntas r&aacute;pidas</a></li>
+</ul>
+</aside>
+<main class="article">
+<div class="article-header">
+<div class="breadcrumb">Base de Conhecimento &rsaquo; FCAcess &rsaquo; Botoeiras Virtuais</div>
+<h1>Cria&ccedil;&atilde;o de Botoeiras Virtuais &ndash; FCAcess</h1>
+<div class="meta"><span>🖥️ Sistema: FCAcess</span><span>⏱️ Leitura: ~3 min</span></div>
+</div>
+<section id="sec-1" class="reveal visible">
+<h2><span class="sec-num">1</span> O que s&atilde;o Botoeiras Virtuais?</h2>
+<p>As botoeiras virtuais s&atilde;o controles digitais dispon&iacute;veis no sistema <strong>FCAcess</strong> que permitem realizar a abertura de port&otilde;es diretamente pela plataforma, sem a necessidade de utilizar uma botoeira f&iacute;sica.</p>
+<p>&Eacute; poss&iacute;vel criar, excluir e personalizar a exibi&ccedil;&atilde;o das botoeiras, definindo quais perfis de usu&aacute;rios poder&atilde;o visualizar e utilizar cada uma delas.</p>
+</section>
+<section id="sec-2" class="reveal">
+<h2><span class="sec-num">2</span> Pr&eacute;-requisitos para a cria&ccedil;&atilde;o</h2>
+<p>Antes de configurar uma botoeira virtual, &eacute; necess&aacute;rio que o equipamento respons&aacute;vel pela leitura facial e pelo acionamento do port&atilde;o esteja devidamente cadastrado no sistema.</p>
+<p>Esse equipamento deve estar vinculado em:</p>
+<div class="path-box">Receptores/Perfis de Acesso &gt; Leitores</div>
+<div class="alert alert-info"><strong>Ainda n&atilde;o cadastrou o equipamento?</strong> Caso o equipamento ainda n&atilde;o esteja cadastrado, realize primeiro sua configura&ccedil;&atilde;o. Consulte o artigo <strong>Cria&ccedil;&atilde;o de Receptores / Atuadores no FCAcess</strong>, dispon&iacute;vel nesta base de conhecimento, para verificar o procedimento.</div>
+</section>
+<section id="sec-3" class="reveal">
+<h2><span class="sec-num">3</span> Configurando a exibi&ccedil;&atilde;o das Botoeiras Virtuais</h2>
+<p>Ap&oacute;s garantir que o equipamento esteja devidamente cadastrado em Leitores, siga o procedimento:</p>
+<div class="stepper">
+<div class="step" data-step="1">
+<div class="step-title">Na p&aacute;gina inicial do FCAcess, acesse <strong>Config</strong>.</div>
+<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/01.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="0"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/01.PNG" alt="Tela inicial do FCAcess destacando o bot&atilde;o Config">
+<figcaption>Figura 1 &ndash; Tela inicial do FCAcess destacando o bot&atilde;o <strong>Config</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
+</figure></a>
+</div>
+<div class="step" data-step="2">
+<div class="step-title">Entre em <strong>Configura&ccedil;&otilde;es Locais</strong>.</div>
+<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/02.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="1"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/02.PNG" alt="Janela Configura&ccedil;&otilde;es destacando Configura&ccedil;&otilde;es locais">
+<figcaption>Figura 2 &ndash; Janela de Configura&ccedil;&otilde;es destacando a op&ccedil;&atilde;o <strong>Configura&ccedil;&otilde;es locais</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
+</figure></a>
+</div>
+<div class="step" data-step="3">
+<div class="step-title">Selecione <strong>Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o</strong> e acesse <strong>Botoeira Virtual</strong>.</div>
+<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/03.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="2"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/03.PNG" alt="Tela Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o na aba Botoeira Virtual">
+<figcaption>Figura 3 &ndash; Tela de <strong>Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o &gt; Botoeira Virtual</strong> para habilitar os controles. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
+</figure></a>
+</div>
+</div>
+<p>Nessa tela, ser&aacute; poss&iacute;vel visualizar as botoeiras virtuais dispon&iacute;veis no sistema. As op&ccedil;&otilde;es selecionadas representam as botoeiras que est&atilde;o habilitadas para exibi&ccedil;&atilde;o e utiliza&ccedil;&atilde;o na plataforma.</p>
+<p>Caso uma op&ccedil;&atilde;o seja desmarcada, a respectiva botoeira deixar&aacute; de aparecer na interface, mas continuar&aacute; cadastrada no sistema.</p>
+<div class="alert alert-warn"><strong>Importante:</strong> Desabilitar a exibi&ccedil;&atilde;o de uma botoeira n&atilde;o significa exclu&iacute;-la. Essa a&ccedil;&atilde;o apenas oculta o acesso virtual.</div>
+</section>
+<section id="sec-4" class="reveal">
+<h2><span class="sec-num">4</span> Acessando as Botoeiras Virtuais</h2>
+<p>Para verificar se as botoeiras est&atilde;o dispon&iacute;veis para utiliza&ccedil;&atilde;o:</p>
+<div class="stepper">
+<div class="step" data-step="1">
+<div class="step-title">Na tela principal do FCAcess, pressione a tecla <kbd>F8</kbd> para abrir o menu de acesso r&aacute;pido.</div>
+</div>
+<div class="step" data-step="2">
+<div class="step-title">Selecione a op&ccedil;&atilde;o <strong>Botoeira Virtual</strong>.</div>
+</div>
+<div class="step" data-step="3">
+<div class="step-title">Verifique se as botoeiras habilitadas est&atilde;o sendo exibidas corretamente.</div>
+<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/04.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="3"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/04.PNG" alt="Menu de acesso r&aacute;pido (F8) exibindo a op&ccedil;&atilde;o Botoeira Virtual e os dispositivos">
+<figcaption>Figura 4 &ndash; Menu de acesso r&aacute;pido (<kbd>F8</kbd>) com a op&ccedil;&atilde;o <strong>Botoeira Virtual</strong> e a lista de dispositivos. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
+</figure></a>
+</div>
+</div>
+<p>A partir dessa tela, ser&aacute; poss&iacute;vel utilizar os controles digitais dispon&iacute;veis para realizar a abertura dos port&otilde;es.</p>
+</section>
+<section id="sec-5" class="reveal">
+<h2><span class="sec-num">5</span> Aten&ccedil;&atilde;o &agrave; habilita&ccedil;&atilde;o em novas m&aacute;quinas</h2>
+<p>Sempre que um novo receptor/leitor &eacute; cadastrado no sistema, suas respectivas botoeiras virtuais ficam inicialmente ocultas para os usu&aacute;rios. Por isso, &eacute; necess&aacute;rio realizar a habilita&ccedil;&atilde;o seguindo o procedimento descrito neste artigo.</p>
+<div class="alert alert-danger"><strong>Aten&ccedil;&atilde;o: a configura&ccedil;&atilde;o de exibi&ccedil;&atilde;o &eacute; local!</strong> Mesmo utilizando um perfil de Administrador, a habilita&ccedil;&atilde;o realizada em uma m&aacute;quina n&atilde;o &eacute; replicada automaticamente para outros computadores. Portanto, caso o FCAcess seja acessado por outra m&aacute;quina, ser&aacute; necess&aacute;rio repetir o procedimento em <strong>Configura&ccedil;&otilde;es Locais &gt; Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o &gt; Botoeira Virtual</strong>, habilitando novamente as botoeiras desejadas naquele computador.</div>
+</section>
+<section id="sec-6" class="reveal">
+<h2><span class="sec-num">6</span> Observa&ccedil;&otilde;es importantes</h2>
+<div class="notes-grid">
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>O equipamento respons&aacute;vel pelo acionamento do port&atilde;o precisa estar previamente cadastrado em <strong>Leitores</strong>.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>As botoeiras podem ser habilitadas ou ocultadas conforme a necessidade.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Ocultar uma botoeira n&atilde;o exclui seu cadastro no sistema.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>A habilita&ccedil;&atilde;o de exibi&ccedil;&atilde;o &eacute; individual por m&aacute;quina.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Ao utilizar um novo computador, verifique se as botoeiras necess&aacute;rias est&atilde;o habilitadas.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Antes de finalizar, acesse a op&ccedil;&atilde;o <strong>Botoeira Virtual</strong> pelo menu r&aacute;pido (<kbd>F8</kbd>) e valide se os controles est&atilde;o dispon&iacute;veis.</p>
+</div>
+</div>
+</section>
+<section id="sec-faq" class="reveal">
+<h2><span class="sec-num">?</span> Perguntas r&aacute;pidas</h2>
+<details class="faq-item"><summary class="faq-q"> Desmarquei uma botoeira sem querer. Ela foi apagada? <span class="chevron">▾</span> </summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>N&atilde;o. Desmarcar a op&ccedil;&atilde;o apenas oculta a exibi&ccedil;&atilde;o da botoeira naquela m&aacute;quina. Ela continua cadastrada no sistema e pode ser habilitada novamente em <strong>Configura&ccedil;&otilde;es Locais &gt; Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o &gt; Botoeira Virtual</strong>.</p>
+</div>
+</div>
+</details>
+<details class="faq-item"><summary class="faq-q"> Habilitei em um computador como Administrador. Vai aparecer em todos? <span class="chevron">▾</span> </summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>N&atilde;o. A configura&ccedil;&atilde;o de exibi&ccedil;&atilde;o &eacute; local. Voc&ecirc; precisa repetir o procedimento em cada computador onde o FCAcess for utilizado.</p>
+</div>
+</div>
+</details>
+<details class="faq-item"><summary class="faq-q"> Qual &eacute; o atalho para abrir as botoeiras virtuais? <span class="chevron">▾</span> </summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>Na tela principal do FCAcess, pressione <kbd>F8</kbd> para abrir o Menu de acesso r&aacute;pido e selecione <strong>Botoeira Virtual</strong>.</p>
+</div>
+</div>
+</details>
+</section>
+</main></div>
+<p><button type="button" id="back-to-top" aria-label="Voltar ao topo">&uarr;</button></p>
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visualiza&ccedil;&atilde;o da imagem"><button type="button" class="lb-close" id="lb-close" aria-label="Fechar">✕</button> <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Imagem anterior">&lsaquo;</button> <img id="lb-img" alt=""> <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Pr&oacute;xima imagem">&rsaquo;</button>
+<div id="lb-caption" class="lb-caption"></div>
+<div id="lb-counter" class="lb-counter"></div>
+</div>
+<div class="tech-toast" id="tech-toast" role="status" aria-live="polite"></div>
+<p>
+<script>
+    const progressBar = document.getElementById('progress-bar');
+    const backToTop = document.getElementById('back-to-top');
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+
+    function setActiveToc(id) {
+      tocLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === id);
+      });
+    }
+
+    function getScrollContainer(el) {
+      let parent = el.parentElement;
+      while (parent && parent !== document.body && parent !== document.documentElement) {
+        const style = getComputedStyle(parent);
+        if ((style.overflowY === 'auto' || style.overflowY === 'scroll') && parent.scrollHeight > parent.clientHeight) {
+          return parent;
+        }
+        parent = parent.parentElement;
+      }
+      return null;
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      target.classList.add('visible');
+      setActiveToc(id);
+
+      const topbar = document.querySelector('.topbar');
+      const offset = (topbar ? topbar.offsetHeight : 64) + 18;
+      const scroller = getScrollContainer(target);
+
+      if (scroller) {
+        const scrollerRect = scroller.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+        const top = scroller.scrollTop + (targetRect.top - scrollerRect.top) - offset;
+        scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } else {
+        const top = window.scrollY + target.getBoundingClientRect().top - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + id);
+      }
+    }
+
+    tocLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = link.dataset.target || link.getAttribute('href').replace(/^#/, '');
+        scrollToSection(id);
+      });
+    });
+
+    function syncScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+      backToTop.classList.toggle('show', scrollTop > 320);
+
+      if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
+        setActiveToc(sections[sections.length - 1].id);
+        return;
+      }
+
+      let currentId = sections[0].id;
+      for (const sec of sections) {
+        if (scrollTop + 140 >= sec.offsetTop) currentId = sec.id;
+      }
+      setActiveToc(currentId);
+    }
+
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => revealObs.observe(el));
+    syncScroll();
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => { /* details nativo cuida da abertura */ });
+    });
+
+    const figures = Array.from(document.querySelectorAll('.figure'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+    const lbCounter = document.getElementById('lb-counter');
+    let currentIdx = 0;
+
+    function openLightbox(idx) {
+      currentIdx = (idx + figures.length) % figures.length;
+      const fig = figures[currentIdx];
+      const img = fig.querySelector('img');
+      const cap = fig.querySelector('figcaption span');
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbCaption.textContent = cap ? cap.textContent : img.alt;
+      lbCounter.textContent = (currentIdx + 1) + ' / ' + figures.length;
+      lightbox.classList.add('open');
+    }
+    function closeLightbox() { lightbox.classList.remove('open'); }
+
+    figures.forEach((fig, idx) => fig.addEventListener('click', (e) => { e.preventDefault(); openLightbox(idx); }));
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => openLightbox(currentIdx - 1));
+    document.getElementById('lb-next').addEventListener('click', () => openLightbox(currentIdx + 1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+    });
+  
+    /* ===== Dinâmicas tech leves: sem bibliotecas, pausam fora da tela ===== */
+    (() => {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = matchMedia('(pointer: fine)').matches;
+      const toast = document.getElementById('tech-toast');
+      let toastTimer;
+      const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      };
+
+      /* Ícones dos cards de observação */
+      const icons = ['⬡','◉','◎','▣','⌘','F8'];
+      document.querySelectorAll('.note-icon').forEach((el, i) => { el.textContent = icons[i] || '◆'; });
+
+      /* Copiar caminho ao clicar */
+      document.querySelectorAll('.path-box').forEach(box => {
+        const hint = document.createElement('span');
+        hint.className = 'copy-hint';
+        hint.textContent = '⧉ copiar';
+        box.appendChild(hint);
+        box.title = 'Clique para copiar o caminho';
+        box.addEventListener('click', async () => {
+          const text = box.childNodes[0].textContent.trim();
+          try { await navigator.clipboard.writeText(text); showToast('Caminho copiado ✓'); }
+          catch { showToast(text); }
+        });
+      });
+
+      /* Busca no índice + tecla / */
+      const search = document.getElementById('toc-search');
+      const empty = document.getElementById('toc-empty');
+      if (search) {
+        search.addEventListener('input', () => {
+          const q = search.value.trim().toLowerCase();
+          let visible = 0;
+          tocLinks.forEach(link => {
+            const show = !q || link.textContent.toLowerCase().includes(q);
+            link.parentElement.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          empty.classList.toggle('show', visible === 0);
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+            e.preventDefault(); search.focus();
+          }
+        });
+      }
+
+      /* Progresso + seções lidas */
+      const pill = document.getElementById('progress-pill');
+      const readSet = new Set();
+      const paintProgress = () => {
+        if (!pill) return;
+        const pct = Math.round(parseFloat(progressBar.style.width) || 0);
+        pill.textContent = pct + '% · ' + readSet.size + '/' + sections.length + ' lidas';
+      };
+      const readObs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            readSet.add(en.target.id);
+            en.target.classList.add('read');
+            const link = tocLinks.find(l => l.dataset.target === en.target.id);
+            if (link) link.classList.add('done');
+            paintProgress();
+          }
+        });
+      }, { threshold: 0.35 });
+      sections.forEach(sec => readObs.observe(sec));
+      window.addEventListener('scroll', () => requestAnimationFrame(paintProgress), { passive: true });
+      paintProgress();
+
+      /* FAQ: abre um por vez */
+      document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.faq-item.open').forEach(item => {
+            if (item !== btn.parentElement) { item.classList.remove('open'); item.removeAttribute('open'); }
+          });
+        });
+      });
+
+      /* Lightbox: zoom no clique + deslizar no celular */
+      let touchX = null;
+      lbImg.addEventListener('click', () => lbImg.classList.toggle('zoomed'));
+      lightbox.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+      lightbox.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 48) openLightbox(currentIdx + (dx < 0 ? 1 : -1));
+        touchX = null;
+      }, { passive: true });
+      const _open = openLightbox;
+      openLightbox = function(idx){ lbImg.classList.remove('zoomed'); _open(idx); };
+
+
+      if (true) return; /* leve: sem glow/tilt/partículas no CMS */
+
+      /* Brilho que segue o mouse + spotlight nos cards (1 update por frame) */
+      if (finePointer) {
+        const glow = document.querySelector('.cursor-glow');
+        let raf = null, mx = 0, my = 0;
+        document.addEventListener('pointermove', e => {
+          mx = e.clientX; my = e.clientY;
+          document.body.classList.add('tech-pointer');
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = null;
+            if (glow) glow.style.transform = `translate(${mx - 230}px, ${my - 230}px)`;
+            document.querySelectorAll('.sidebar,.article,.note-card').forEach(card => {
+              const r = card.getBoundingClientRect();
+              if (mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom) {
+                card.style.setProperty('--mx', ((mx - r.left) / r.width * 100) + '%');
+                card.style.setProperty('--my', ((my - r.top) / r.height * 100) + '%');
+              }
+            });
+          });
+        }, { passive: true });
+
+        /* Tilt 3D suave nas figuras e cards */
+        document.querySelectorAll('.figure,.note-card').forEach(el => {
+          el.addEventListener('pointermove', e => {
+            const r = el.getBoundingClientRect();
+            const rx = ((e.clientY - r.top) / r.height - .5) * -4;
+            const ry = ((e.clientX - r.left) / r.width - .5) * 5;
+            el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+          });
+          el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+        });
+      }
+
+      /* Partículas conectadas: poucas, pausam com a aba oculta */
+      const canvas = document.getElementById('tech-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let W, H, pts = [], running = true;
+        const resize = () => {
+          W = canvas.width = innerWidth;
+          H = canvas.height = innerHeight;
+          const n = Math.min(46, Math.floor(W / 34));
+          pts = Array.from({ length: n }, () => ({
+            x: Math.random() * W, y: Math.random() * H,
+            vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32
+          }));
+        };
+        const tick = () => {
+          if (!running) return;
+          ctx.clearRect(0, 0, W, H);
+          for (const p of pts) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, 7);
+            ctx.fillStyle = 'rgba(125,211,252,.75)'; ctx.fill();
+          }
+          for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+            const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx*dx + dy*dy;
+            if (d2 < 150*150) {
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(56,189,248,${(1 - Math.sqrt(d2)/150) * .16})`;
+              ctx.stroke();
+            }
+          }
+          requestAnimationFrame(tick);
+        };
+        resize(); tick();
+        addEventListener('resize', resize, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          running = !document.hidden;
+          if (running) tick();
+        });
+      }
+    })();
+</script>
+</p>
