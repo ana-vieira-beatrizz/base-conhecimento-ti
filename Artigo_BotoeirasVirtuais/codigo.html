@@ -439,10 +439,8 @@
       color: var(--text-muted);
       background: var(--surface-alt);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      display: block !important;
+      text-align: left !important;
     }
     .zoom-hint {
       font-family: var(--mono);
@@ -649,7 +647,6 @@
     .sidebar{position:sticky!important;top:20px!important;min-width:0!important;padding:20px!important}
     .article{min-width:0!important;padding:36px 40px!important}
     .article-header h1{font-size:clamp(1.65rem,3vw,2.15rem)!important;line-height:1.2!important;margin:0 0 14px!important}
-    .meta{color:var(--text-muted)!important;font-size:.85rem!important}
     .meta{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:center!important}
     .meta span{display:inline-flex!important;align-items:center!important;padding:4px 11px!important;border-radius:999px!important}
     .toc-search{width:100%!important;box-sizing:border-box!important;color:var(--text)!important;background:#041024!important;border:1px solid var(--border)!important;padding:9px 11px!important;margin:2px 0 12px!important}
@@ -698,18 +695,17 @@
     @media (prefers-reduced-motion: reduce){.topbar::after,.live-dot::after,.brand-logo{animation:none!important}}
   </style>
 <div id="progress-bar"></div>
-<canvas id="tech-canvas" aria-hidden="true"></canvas>
-<div class="cursor-glow" aria-hidden="true"></div>
-<div class="progress-pill" id="progress-pill" aria-hidden="true">0%</div>
+<p><canvas id="tech-canvas" aria-hidden="true"></canvas></p>
+<div class="cursor-glow" aria-hidden="true">&nbsp;</div>
+<div id="progress-pill" class="progress-pill" aria-hidden="true">0%</div>
 <header class="topbar">
-<div class="brand"><img id="brand-logo" class="brand-logo" src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/LOGO" alt="Logo"> <span class="brand-badge"><span class="live-dot"></span>FCAcess</span> Base de Conhecimento</div>
+<div class="brand"><img id="brand-logo" class="brand-logo" src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/LOGO" alt="Logo"> <span class="brand-badge">FCAcess</span> Base de Conhecimento</div>
 </header>
 <div class="layout">
 <aside class="sidebar" aria-label="&Iacute;ndice do artigo">
 <h2>Neste artigo</h2>
-<label class="toc-label" for="toc-search">🔎 Buscar no artigo</label>
-<input class="toc-search" id="toc-search" type="search" placeholder="Buscar no artigo…  ( / )" aria-label="Buscar no artigo">
-<div class="toc-empty" id="toc-empty">Nada encontrado por aqui.</div>
+<label class="toc-label" for="toc-search">🔎 Buscar no artigo</label> <input type="search" class="toc-search" id="toc-search" aria-label="Buscar no artigo">
+<div id="toc-empty" class="toc-empty">Nada encontrado por aqui.</div>
 <ul class="toc-list">
 <li><a class="toc-link active" href="#sec-1" data-target="sec-1">1. O que s&atilde;o Botoeiras Virtuais?</a></li>
 <li><a class="toc-link" href="#sec-2" data-target="sec-2">2. Pr&eacute;-requisitos</a></li>
@@ -724,7 +720,7 @@
 <div class="article-header">
 <div class="breadcrumb">Base de Conhecimento &rsaquo; FCAcess &rsaquo; Botoeiras Virtuais</div>
 <h1>Cria&ccedil;&atilde;o de Botoeiras Virtuais &ndash; FCAcess</h1>
-<div class="meta"><span>🖥️ Sistema: FCAcess</span><span>⏱️ Leitura: ~3 min</span></div>
+<div class="meta">🖥️ Sistema: FCAcess | ⏱️ Leitura: ~3 min</div>
 </div>
 <section id="sec-1" class="reveal visible">
 <h2><span class="sec-num">1</span> O que s&atilde;o Botoeiras Virtuais?</h2>
@@ -744,22 +740,25 @@
 <div class="stepper">
 <div class="step" data-step="1">
 <div class="step-title">Na p&aacute;gina inicial do FCAcess, acesse <strong>Config</strong>.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/01.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="0"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/01.PNG" alt="Tela inicial do FCAcess destacando o bot&atilde;o Config">
-<figcaption>Figura 1 &ndash; Tela inicial do FCAcess destacando o bot&atilde;o <strong>Config</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/01.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="0"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/01.PNG" alt="Tela inicial do FCAcess destacando o bot&atilde;o Config">
+<figcaption>Tela inicial do FCAcess destacando o bot&atilde;o <strong>Config</strong>. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="2">
 <div class="step-title">Entre em <strong>Configura&ccedil;&otilde;es Locais</strong>.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/02.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="1"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/02.PNG" alt="Janela Configura&ccedil;&otilde;es destacando Configura&ccedil;&otilde;es locais">
-<figcaption>Figura 2 &ndash; Janela de Configura&ccedil;&otilde;es destacando a op&ccedil;&atilde;o <strong>Configura&ccedil;&otilde;es locais</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/02.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="1"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/02.PNG" alt="Janela Configura&ccedil;&otilde;es destacando Configura&ccedil;&otilde;es locais">
+<figcaption>Janela de Configura&ccedil;&otilde;es destacando a op&ccedil;&atilde;o <strong>Configura&ccedil;&otilde;es locais</strong>. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="3">
 <div class="step-title">Selecione <strong>Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o</strong> e acesse <strong>Botoeira Virtual</strong>.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/03.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="2"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/03.PNG" alt="Tela Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o na aba Botoeira Virtual">
-<figcaption>Figura 3 &ndash; Tela de <strong>Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o &gt; Botoeira Virtual</strong> para habilitar os controles. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/03.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="2"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/03.PNG" alt="Tela Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o na aba Botoeira Virtual">
+<figcaption>Tela de <strong>Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o &gt; Botoeira Virtual</strong> para habilitar os controles. 🔍</figcaption>
+</figure>
+</a></div>
 </div>
 <p>Nessa tela, ser&aacute; poss&iacute;vel visualizar as botoeiras virtuais dispon&iacute;veis no sistema. As op&ccedil;&otilde;es selecionadas representam as botoeiras que est&atilde;o habilitadas para exibi&ccedil;&atilde;o e utiliza&ccedil;&atilde;o na plataforma.</p>
 <p>Caso uma op&ccedil;&atilde;o seja desmarcada, a respectiva botoeira deixar&aacute; de aparecer na interface, mas continuar&aacute; cadastrada no sistema.</p>
@@ -777,10 +776,11 @@
 </div>
 <div class="step" data-step="3">
 <div class="step-title">Verifique se as botoeiras habilitadas est&atilde;o sendo exibidas corretamente.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/04.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="3"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/04.PNG" alt="Menu de acesso r&aacute;pido (F8) exibindo a op&ccedil;&atilde;o Botoeira Virtual e os dispositivos">
-<figcaption>Figura 4 &ndash; Menu de acesso r&aacute;pido (<kbd>F8</kbd>) com a op&ccedil;&atilde;o <strong>Botoeira Virtual</strong> e a lista de dispositivos. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/04.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="3"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_BotoeirasVirtuais/imgs/04.PNG" alt="Menu de acesso r&aacute;pido (F8) exibindo a op&ccedil;&atilde;o Botoeira Virtual e os dispositivos">
+<figcaption>Menu de acesso r&aacute;pido (<kbd>F8</kbd>) com a op&ccedil;&atilde;o <strong>Botoeira Virtual</strong> e a lista de dispositivos. 🔍</figcaption>
+</figure>
+</a></div>
 </div>
 <p>A partir dessa tela, ser&aacute; poss&iacute;vel utilizar os controles digitais dispon&iacute;veis para realizar a abertura dos port&otilde;es.</p>
 </section>
@@ -820,21 +820,24 @@
 </section>
 <section id="sec-faq" class="reveal">
 <h2><span class="sec-num">?</span> Perguntas r&aacute;pidas</h2>
-<details class="faq-item"><summary class="faq-q"> Desmarquei uma botoeira sem querer. Ela foi apagada? <span class="chevron">▾</span> </summary>
+<details class="faq-item">
+<summary class="faq-q">Desmarquei uma botoeira sem querer. Ela foi apagada? <span class="chevron">▾</span></summary>
 <div class="faq-a">
 <div class="faq-a-inner">
 <p>N&atilde;o. Desmarcar a op&ccedil;&atilde;o apenas oculta a exibi&ccedil;&atilde;o da botoeira naquela m&aacute;quina. Ela continua cadastrada no sistema e pode ser habilitada novamente em <strong>Configura&ccedil;&otilde;es Locais &gt; Configura&ccedil;&otilde;es de Exibi&ccedil;&atilde;o &gt; Botoeira Virtual</strong>.</p>
 </div>
 </div>
 </details>
-<details class="faq-item"><summary class="faq-q"> Habilitei em um computador como Administrador. Vai aparecer em todos? <span class="chevron">▾</span> </summary>
+<details class="faq-item">
+<summary class="faq-q">Habilitei em um computador como Administrador. Vai aparecer em todos? <span class="chevron">▾</span></summary>
 <div class="faq-a">
 <div class="faq-a-inner">
 <p>N&atilde;o. A configura&ccedil;&atilde;o de exibi&ccedil;&atilde;o &eacute; local. Voc&ecirc; precisa repetir o procedimento em cada computador onde o FCAcess for utilizado.</p>
 </div>
 </div>
 </details>
-<details class="faq-item"><summary class="faq-q"> Qual &eacute; o atalho para abrir as botoeiras virtuais? <span class="chevron">▾</span> </summary>
+<details class="faq-item">
+<summary class="faq-q">Qual &eacute; o atalho para abrir as botoeiras virtuais? <span class="chevron">▾</span></summary>
 <div class="faq-a">
 <div class="faq-a-inner">
 <p>Na tela principal do FCAcess, pressione <kbd>F8</kbd> para abrir o Menu de acesso r&aacute;pido e selecione <strong>Botoeira Virtual</strong>.</p>
@@ -849,7 +852,7 @@
 <div id="lb-caption" class="lb-caption"></div>
 <div id="lb-counter" class="lb-counter"></div>
 </div>
-<div class="tech-toast" id="tech-toast" role="status" aria-live="polite"></div>
+<div id="tech-toast" class="tech-toast" role="status" aria-live="polite"></div>
 <p>
 <script>
     const progressBar = document.getElementById('progress-bar');

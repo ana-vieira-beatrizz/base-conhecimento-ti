@@ -441,10 +441,8 @@
       color: var(--text-muted);
       background: var(--surface-alt);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      display: block !important;
+      text-align: left !important;
     }
     .zoom-hint {
       font-family: var(--mono);
@@ -651,7 +649,6 @@
     .sidebar{position:sticky!important;top:20px!important;min-width:0!important;padding:20px!important}
     .article{min-width:0!important;padding:36px 40px!important}
     .article-header h1{font-size:clamp(1.65rem,3vw,2.15rem)!important;line-height:1.2!important;margin:0 0 14px!important}
-    .meta{color:var(--text-muted)!important;font-size:.85rem!important}
     .meta{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:center!important}
     .meta span{display:inline-flex!important;align-items:center!important;padding:4px 11px!important;border-radius:999px!important}
     .toc-search{width:100%!important;box-sizing:border-box!important;color:var(--text)!important;background:#041024!important;border:1px solid var(--border)!important;padding:9px 11px!important;margin:2px 0 12px!important}
@@ -700,147 +697,206 @@
     @media (prefers-reduced-motion: reduce){.topbar::after,.live-dot::after,.brand-logo{animation:none!important}}
   </style>
 <div id="progress-bar"></div>
-<canvas id="tech-canvas" aria-hidden="true"></canvas>
-<div class="cursor-glow" aria-hidden="true"></div>
-<div class="progress-pill" id="progress-pill" aria-hidden="true">0%</div>
+<p><canvas id="tech-canvas" aria-hidden="true"></canvas></p>
+<div class="cursor-glow" aria-hidden="true">&nbsp;</div>
+<div id="progress-pill" class="progress-pill" aria-hidden="true">0%</div>
 <header class="topbar">
-<div class="brand"><img id="brand-logo" class="brand-logo" src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/LOGO" alt="Logo"> <span class="brand-badge"><span class="live-dot"></span>FCAcess</span> Base de Conhecimento</div>
+<div class="brand"><img id="brand-logo" class="brand-logo" src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/LOGO" alt="Logo"> <span class="brand-badge">FCAcess</span> Base de Conhecimento</div>
 </header>
 <div class="layout">
 <aside class="sidebar" aria-label="&Iacute;ndice do artigo">
 <h2>Neste artigo</h2>
-<label class="toc-label" for="toc-search">🔎 Buscar no artigo</label>
-<input class="toc-search" id="toc-search" type="search" placeholder="Buscar no artigo…  ( / )" aria-label="Buscar no artigo">
-<div class="toc-empty" id="toc-empty">Nada encontrado por aqui.</div>
+<label class="toc-label" for="toc-search">🔎 Buscar no artigo</label> <input type="search" class="toc-search" id="toc-search" aria-label="Buscar no artigo">
+<div id="toc-empty" class="toc-empty">Nada encontrado por aqui.</div>
 <ul class="toc-list">
-<li><a class="toc-link active" href="#sec-1" data-target="sec-1">1. O que são Receptores / Atuadores?</a></li>
-<li><a class="toc-link" href="#sec-2" data-target="sec-2">2. Acessando a configuração</a></li>
+<li><a class="toc-link active" href="#sec-1" data-target="sec-1">1. O que s&atilde;o Receptores / Atuadores?</a></li>
+<li><a class="toc-link" href="#sec-2" data-target="sec-2">2. Acessando a configura&ccedil;&atilde;o</a></li>
 <li><a class="toc-link" href="#sec-3" data-target="sec-3">3. Configurando o equipamento</a></li>
 <li><a class="toc-link" href="#sec-4" data-target="sec-4">4. Funcionalidades da Leitora 1</a></li>
-<li><a class="toc-link" href="#sec-5" data-target="sec-5">5. Demais informações</a></li>
-<li><a class="toc-link" href="#sec-6" data-target="sec-6">6. Finalizando a configuração</a></li>
-<li><a class="toc-link" href="#sec-7" data-target="sec-7">7. Observações importantes</a></li>
-<li><a class="toc-link" href="#sec-faq" data-target="sec-faq">Perguntas rápidas</a></li>
+<li><a class="toc-link" href="#sec-5" data-target="sec-5">5. Demais informa&ccedil;&otilde;es</a></li>
+<li><a class="toc-link" href="#sec-6" data-target="sec-6">6. Finalizando a configura&ccedil;&atilde;o</a></li>
+<li><a class="toc-link" href="#sec-7" data-target="sec-7">7. Observa&ccedil;&otilde;es importantes</a></li>
+<li><a class="toc-link" href="#sec-faq" data-target="sec-faq">Perguntas r&aacute;pidas</a></li>
 </ul>
 </aside>
 <main class="article">
 <div class="article-header">
 <div class="breadcrumb">Base de Conhecimento &rsaquo; FCAcess &rsaquo; Receptores / Atuadores</div>
-<h1>Criação de Receptores / Atuadores – FCAcess</h1>
-<div class="meta"><span>🖥️ Sistema: FCAcess</span><span>⏱️ Leitura: ~4 min</span></div>
+<h1>Cria&ccedil;&atilde;o de Receptores / Atuadores &ndash; FCAcess</h1>
+<div class="meta">🖥️ Sistema: FCAcess | ⏱️ Leitura: ~4 min</div>
 </div>
 <section id="sec-1" class="reveal visible">
-<h2><span class="sec-num">1</span> O que são Receptores / Atuadores?</h2>
-<p>Os receptores e atuadores representam a configuração e a conexão dos equipamentos físicos com o sistema <strong>FCAcess</strong>. Por meio dessa configuração, é possível determinar a finalidade de cada equipamento e quais funcionalidades estarão disponíveis para ele.</p>
-<p>Por exemplo: é possível configurar um leitor exclusivamente para permitir a entrada de moradores cadastrados, impedindo que usuários que não sejam moradores utilizem aquele equipamento ou acessem por aquela entrada.</p>
+<h2><span class="sec-num">1</span> O que s&atilde;o Receptores / Atuadores?</h2>
+<p>Os receptores e atuadores representam a configura&ccedil;&atilde;o e a conex&atilde;o dos equipamentos f&iacute;sicos com o sistema <strong>FCAcess</strong>. Por meio dessa configura&ccedil;&atilde;o, &eacute; poss&iacute;vel determinar a finalidade de cada equipamento e quais funcionalidades estar&atilde;o dispon&iacute;veis para ele.</p>
+<p>Por exemplo: &eacute; poss&iacute;vel configurar um leitor exclusivamente para permitir a entrada de moradores cadastrados, impedindo que usu&aacute;rios que n&atilde;o sejam moradores utilizem aquele equipamento ou acessem por aquela entrada.</p>
 </section>
 <section id="sec-2" class="reveal">
-<h2><span class="sec-num">2</span> Acessando a configuração</h2>
-<p>Para iniciar a criação de um novo receptor/atuador:</p>
+<h2><span class="sec-num">2</span> Acessando a configura&ccedil;&atilde;o</h2>
+<p>Para iniciar a cria&ccedil;&atilde;o de um novo receptor/atuador:</p>
 <div class="stepper">
 <div class="step" data-step="1">
 <div class="step-title">Acesse o FCAcess utilizando um perfil de <strong>Administrador</strong> e, no menu superior, clique em <strong>Configurar</strong>.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/01.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="0"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/01.PNG" alt="Tela inicial do FCAcess destacando o menu Configurar">
-<figcaption>Figura 1 – Tela inicial do FCAcess destacando o menu <strong>Configurar</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/01.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="0"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/01.PNG" alt="Tela inicial do FCAcess destacando o menu Configurar">
+<figcaption>Tela inicial do FCAcess destacando o menu <strong>Configurar</strong>. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="2">
 <div class="step-title">Selecione <strong>Receptores/Perfis de Acesso</strong>.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/02.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="1"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/02.PNG" alt="Menu Configurar destacando Receptores/Perfis de Acesso">
-<figcaption>Figura 2 – Menu <strong>Configurar</strong> destacando a opção <strong>Receptores/Perfis de Acesso</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/02.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="1"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/02.PNG" alt="Menu Configurar destacando Receptores/Perfis de Acesso">
+<figcaption>Menu <strong>Configurar</strong> destacando a op&ccedil;&atilde;o <strong>Receptores/Perfis de Acesso</strong>. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="3">
 <div class="step-title">Em seguida, clique em <strong>Leitores</strong>.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/03.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="2"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/03.PNG" alt="Janela Receptores e Perfis de Acesso destacando a aba Leitores">
-<figcaption>Figura 3 – Janela <strong>Receptores e Perfis de Acesso</strong> destacando a aba <strong>Leitores</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/03.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="2"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/03.PNG" alt="Janela Receptores e Perfis de Acesso destacando a aba Leitores">
+<figcaption>Janela <strong>Receptores e Perfis de Acesso</strong> destacando a aba <strong>Leitores</strong>. 🔍</figcaption>
+</figure>
+</a></div>
 </div>
-</div>
-<p>Na página apresentada, é possível visualizar os equipamentos que já estão vinculados ao sistema.</p>
-<div class="alert alert-info"><strong>Vai adicionar um equipamento novo?</strong> Clique no botão <strong>(+)</strong> para iniciar o cadastro.</div>
+<p>Na p&aacute;gina apresentada, &eacute; poss&iacute;vel visualizar os equipamentos que j&aacute; est&atilde;o vinculados ao sistema.</p>
+<div class="alert alert-info"><strong>Vai adicionar um equipamento novo?</strong> Clique no bot&atilde;o <strong>(+)</strong> para iniciar o cadastro.</div>
 </section>
 <section id="sec-3" class="reveal">
 <h2><span class="sec-num">3</span> Configurando o equipamento</h2>
-<p>Na tela de cadastro, preencha os campos conforme as características do equipamento que será vinculado:</p>
+<p>Na tela de cadastro, preencha os campos conforme as caracter&iacute;sticas do equipamento que ser&aacute; vinculado:</p>
 <div class="stepper">
 <div class="step" data-step="1">
 <div class="step-title"><strong>Tipo Equipamento:</strong> selecione a marca do equipamento.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/04.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="3"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/04.PNG" alt="Campo Tipo Equipamento com as marcas disponíveis">
-<figcaption>Figura 4 – Campo <strong>Tipo Equipamento</strong> com as marcas disponíveis para seleção. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/04.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="3"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/04.PNG" alt="Campo Tipo Equipamento com as marcas dispon&iacute;veis">
+<figcaption>Campo <strong>Tipo Equipamento</strong> com as marcas dispon&iacute;veis para sele&ccedil;&atilde;o. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="2">
-<div class="step-title"><strong>Equipamento:</strong> selecione o respectivo modelo ou equipamento que será configurado.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/05.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="4"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/05.PNG" alt="Campo Equipamento com os equipamentos cadastrados">
-<figcaption>Figura 5 – Campo <strong>Equipamento</strong> com os equipamentos cadastrados no sistema. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<div class="step-title"><strong>Equipamento:</strong> selecione o respectivo modelo ou equipamento que ser&aacute; configurado.</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/05.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="4"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/05.PNG" alt="Campo Equipamento com os equipamentos cadastrados">
+<figcaption>Campo <strong>Equipamento</strong> com os equipamentos cadastrados no sistema. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="3">
 <div class="step-title">Informe <strong>1</strong> nos campos <strong>Sub Tipo</strong>, <strong>End.</strong> e <strong>Qtd.</strong></div>
 </div>
 </div>
-<div class="alert alert-warn"><strong>Observação:</strong> dependendo do equipamento selecionado, alguns campos podem já vir preenchidos automaticamente. Caso isso aconteça, mantenha as informações apresentadas, desde que estejam de acordo com a configuração necessária.</div>
+<div class="alert alert-warn"><strong>Observa&ccedil;&atilde;o:</strong> dependendo do equipamento selecionado, alguns campos podem j&aacute; vir preenchidos automaticamente. Caso isso aconte&ccedil;a, mantenha as informa&ccedil;&otilde;es apresentadas, desde que estejam de acordo com a configura&ccedil;&atilde;o necess&aacute;ria.</div>
 </section>
 <section id="sec-4" class="reveal">
 <h2><span class="sec-num">4</span> Configurando as funcionalidades da Leitora 1</h2>
-<p>Na seção <strong>Leitora 1</strong>, preencha o nome de identificação do equipamento. Utilize uma nomenclatura clara, que facilite sua identificação e localização no sistema.</p>
-<p>Logo abaixo, existem sete ícones que habilitam funcionalidades específicas:</p>
+<p>Na se&ccedil;&atilde;o <strong>Leitora 1</strong>, preencha o nome de identifica&ccedil;&atilde;o do equipamento. Utilize uma nomenclatura clara, que facilite sua identifica&ccedil;&atilde;o e localiza&ccedil;&atilde;o no sistema.</p>
+<p>Logo abaixo, existem sete &iacute;cones que habilitam funcionalidades espec&iacute;ficas:</p>
 <div class="notes-grid">
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Entrada e saída do condomínio:</strong> identifica o equipamento como um acesso de entrada ou saída do condomínio. Desabilitado, o acesso é considerado interno.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Acionamento automático:</strong> permite que o dispositivo acione a abertura automaticamente. Essencial quando a intenção também é criar uma botoeira virtual.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Marcação de saída de visitantes:</strong> habilita o registro de saída de visitantes, geralmente em acessos de veículos ou pedestres.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Acesso de veículos:</strong> define o equipamento como um ponto de acesso destinado a veículos.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Acesso de pedestres:</strong> define o equipamento como um ponto de acesso destinado a pedestres.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Verificação de exame médico:</strong> realiza a checagem do exame médico do usuário cadastrado no sistema.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Contagem de vagas:</strong> habilita o controle e a contagem de vagas do condomínio.</p></div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Entrada e sa&iacute;da do condom&iacute;nio:</strong> identifica o equipamento como um acesso de entrada ou sa&iacute;da do condom&iacute;nio. Desabilitado, o acesso &eacute; considerado interno.</p>
 </div>
-<div class="alert alert-warn"><strong>Importante:</strong> habilite somente as funcionalidades necessárias para a finalidade do equipamento, conforme a solicitação e a estrutura do condomínio.</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Acionamento autom&aacute;tico:</strong> permite que o dispositivo acione a abertura automaticamente. Essencial quando a inten&ccedil;&atilde;o tamb&eacute;m &eacute; criar uma botoeira virtual.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Marca&ccedil;&atilde;o de sa&iacute;da de visitantes:</strong> habilita o registro de sa&iacute;da de visitantes, geralmente em acessos de ve&iacute;culos ou pedestres.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Acesso de ve&iacute;culos:</strong> define o equipamento como um ponto de acesso destinado a ve&iacute;culos.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Acesso de pedestres:</strong> define o equipamento como um ponto de acesso destinado a pedestres.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Verifica&ccedil;&atilde;o de exame m&eacute;dico:</strong> realiza a checagem do exame m&eacute;dico do usu&aacute;rio cadastrado no sistema.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Contagem de vagas:</strong> habilita o controle e a contagem de vagas do condom&iacute;nio.</p>
+</div>
+</div>
+<div class="alert alert-warn"><strong>Importante:</strong> habilite somente as funcionalidades necess&aacute;rias para a finalidade do equipamento, conforme a solicita&ccedil;&atilde;o e a estrutura do condom&iacute;nio.</div>
 </section>
 <section id="sec-5" class="reveal">
-<h2><span class="sec-num">5</span> Definindo as demais informações</h2>
-<p>Após configurar as funcionalidades da Leitora 1, preencha os campos complementares:</p>
+<h2><span class="sec-num">5</span> Definindo as demais informa&ccedil;&otilde;es</h2>
+<p>Ap&oacute;s configurar as funcionalidades da Leitora 1, preencha os campos complementares:</p>
 <div class="stepper">
 <div class="step" data-step="1">
-<div class="step-title"><strong>Direção:</strong> define o sentido de funcionamento do acesso. Selecione entre <strong>Entrada</strong>, <strong>Saída</strong> ou <strong>Entrada/Saída</strong>, conforme a finalidade do equipamento.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/06.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="5"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/06.PNG" alt="Campo Direção com as opções Entrada, Saída e Entrada/Saída">
-<figcaption>Figura 6 – Campo <strong>Direção</strong> com as opções Entrada, Saída e Entrada/Saída. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<div class="step-title"><strong>Dire&ccedil;&atilde;o:</strong> define o sentido de funcionamento do acesso. Selecione entre <strong>Entrada</strong>, <strong>Sa&iacute;da</strong> ou <strong>Entrada/Sa&iacute;da</strong>, conforme a finalidade do equipamento.</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/06.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="5"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_ReceptoresAtuadores/imgs/06.PNG" alt="Campo Dire&ccedil;&atilde;o com as op&ccedil;&otilde;es Entrada, Sa&iacute;da e Entrada/Sa&iacute;da">
+<figcaption>Campo <strong>Dire&ccedil;&atilde;o</strong> com as op&ccedil;&otilde;es Entrada, Sa&iacute;da e Entrada/Sa&iacute;da. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="2">
-<div class="step-title"><strong>Câmera:</strong> informe ou vincule a câmera correspondente, caso o equipamento possua uma câmera associada para gravação.</div>
+<div class="step-title"><strong>C&acirc;mera:</strong> informe ou vincule a c&acirc;mera correspondente, caso o equipamento possua uma c&acirc;mera associada para grava&ccedil;&atilde;o.</div>
 </div>
 <div class="step" data-step="3">
-<div class="step-title"><strong>Bolsão Vaga:</strong> utilizado para configurar a associação do equipamento ao controle e à contagem de vagas do condomínio.</div>
+<div class="step-title"><strong>Bols&atilde;o Vaga:</strong> utilizado para configurar a associa&ccedil;&atilde;o do equipamento ao controle e &agrave; contagem de vagas do condom&iacute;nio.</div>
 </div>
 </div>
 </section>
 <section id="sec-6" class="reveal">
-<h2><span class="sec-num">6</span> Finalizando a configuração</h2>
-<p>Após preencher os campos e selecionar as funcionalidades necessárias, revise as informações cadastradas e conclua o procedimento conforme as opções disponibilizadas pelo sistema.</p>
-<p>É importante validar se o equipamento foi configurado de acordo com sua finalidade e se as funcionalidades selecionadas correspondem ao acesso físico que será controlado.</p>
+<h2><span class="sec-num">6</span> Finalizando a configura&ccedil;&atilde;o</h2>
+<p>Ap&oacute;s preencher os campos e selecionar as funcionalidades necess&aacute;rias, revise as informa&ccedil;&otilde;es cadastradas e conclua o procedimento conforme as op&ccedil;&otilde;es disponibilizadas pelo sistema.</p>
+<p>&Eacute; importante validar se o equipamento foi configurado de acordo com sua finalidade e se as funcionalidades selecionadas correspondem ao acesso f&iacute;sico que ser&aacute; controlado.</p>
 </section>
 <section id="sec-7" class="reveal">
-<h2><span class="sec-num">7</span> Observações importantes</h2>
+<h2><span class="sec-num">7</span> Observa&ccedil;&otilde;es importantes</h2>
 <div class="notes-grid">
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>A criação deve ser realizada utilizando um perfil de <strong>Administrador</strong>.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Antes de iniciar, identifique a finalidade do equipamento e o tipo de acesso que ele deverá controlar.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Confira a marca e o modelo do equipamento selecionado.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Habilite apenas as funcionalidades necessárias.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Verifique corretamente a direção do acesso (Entrada, Saída ou Entrada/Saída).</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Caso exista câmera ou controle de vagas associado, configure os respectivos campos.</p></div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>A cria&ccedil;&atilde;o deve ser realizada utilizando um perfil de <strong>Administrador</strong>.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Antes de iniciar, identifique a finalidade do equipamento e o tipo de acesso que ele dever&aacute; controlar.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Confira a marca e o modelo do equipamento selecionado.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Habilite apenas as funcionalidades necess&aacute;rias.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Verifique corretamente a dire&ccedil;&atilde;o do acesso (Entrada, Sa&iacute;da ou Entrada/Sa&iacute;da).</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Caso exista c&acirc;mera ou controle de vagas associado, configure os respectivos campos.</p>
+</div>
 </div>
 </section>
 <section id="sec-faq" class="reveal">
-<h2><span class="sec-num">?</span> Perguntas rápidas</h2>
-<details class="faq-item"><summary class="faq-q"> Preciso ser Administrador para criar um receptor/atuador? <span class="chevron">▾</span> </summary>
-<div class="faq-a"><div class="faq-a-inner"><p>Sim. A criação deve ser realizada utilizando um perfil de <strong>Administrador</strong>, pelo caminho <strong>Configurar &gt; Receptores/Perfis de Acesso &gt; Leitores</strong>.</p></div></div>
+<h2><span class="sec-num">?</span> Perguntas r&aacute;pidas</h2>
+<details class="faq-item">
+<summary class="faq-q">Preciso ser Administrador para criar um receptor/atuador? <span class="chevron">▾</span></summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>Sim. A cria&ccedil;&atilde;o deve ser realizada utilizando um perfil de <strong>Administrador</strong>, pelo caminho <strong>Configurar &gt; Receptores/Perfis de Acesso &gt; Leitores</strong>.</p>
+</div>
+</div>
 </details>
-<details class="faq-item"><summary class="faq-q"> Alguns campos já vieram preenchidos. Posso manter? <span class="chevron">▾</span> </summary>
-<div class="faq-a"><div class="faq-a-inner"><p>Pode. Dependendo do equipamento selecionado, alguns campos vêm preenchidos automaticamente — mantenha as informações, desde que estejam de acordo com a configuração necessária.</p></div></div>
+<details class="faq-item">
+<summary class="faq-q">Alguns campos j&aacute; vieram preenchidos. Posso manter? <span class="chevron">▾</span></summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>Pode. Dependendo do equipamento selecionado, alguns campos v&ecirc;m preenchidos automaticamente &mdash; mantenha as informa&ccedil;&otilde;es, desde que estejam de acordo com a configura&ccedil;&atilde;o necess&aacute;ria.</p>
+</div>
+</div>
 </details>
-<details class="faq-item"><summary class="faq-q"> Quero que esse equipamento também vire botoeira virtual. O que habilito? <span class="chevron">▾</span> </summary>
-<div class="faq-a"><div class="faq-a-inner"><p>Habilite o <strong>acionamento automático</strong> nas funcionalidades da Leitora 1 — ele é essencial para a criação da botoeira virtual. Depois, siga o artigo <strong>Criação de Botoeiras Virtuais – FCAcess</strong> nesta base de conhecimento.</p></div></div>
+<details class="faq-item">
+<summary class="faq-q">Quero que esse equipamento tamb&eacute;m vire botoeira virtual. O que habilito? <span class="chevron">▾</span></summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>Habilite o <strong>acionamento autom&aacute;tico</strong> nas funcionalidades da Leitora 1 &mdash; ele &eacute; essencial para a cria&ccedil;&atilde;o da botoeira virtual. Depois, siga o artigo <strong>Cria&ccedil;&atilde;o de Botoeiras Virtuais &ndash; FCAcess</strong> nesta base de conhecimento.</p>
+</div>
+</div>
 </details>
 </section>
 </main></div>
@@ -850,7 +906,7 @@
 <div id="lb-caption" class="lb-caption"></div>
 <div id="lb-counter" class="lb-counter"></div>
 </div>
-<div class="tech-toast" id="tech-toast" role="status" aria-live="polite"></div>
+<div id="tech-toast" class="tech-toast" role="status" aria-live="polite"></div>
 <p>
 <script>
     const progressBar = document.getElementById('progress-bar');

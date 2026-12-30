@@ -439,10 +439,8 @@
       color: var(--text-muted);
       background: var(--surface-alt);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      display: block !important;
+      text-align: left !important;
     }
     .zoom-hint {
       font-family: var(--mono);
@@ -698,125 +696,190 @@
     @media (prefers-reduced-motion: reduce){.topbar::after,.live-dot::after,.brand-logo{animation:none!important}}
   </style>
 <div id="progress-bar"></div>
-<canvas id="tech-canvas" aria-hidden="true"></canvas>
-<div class="cursor-glow" aria-hidden="true"></div>
-<div class="progress-pill" id="progress-pill" aria-hidden="true">0%</div>
+<p><canvas id="tech-canvas" aria-hidden="true"></canvas></p>
+<div class="cursor-glow" aria-hidden="true">&nbsp;</div>
+<div id="progress-pill" class="progress-pill" aria-hidden="true">0%</div>
 <header class="topbar">
-<div class="brand"><img id="brand-logo" class="brand-logo" src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/LOGO" alt="Logo"> <span class="brand-badge"><span class="live-dot"></span>FCAcess</span> Base de Conhecimento</div>
+<div class="brand"><img id="brand-logo" class="brand-logo" src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/LOGO" alt="Logo"> <span class="brand-badge">FCAcess</span> Base de Conhecimento</div>
 </header>
 <div class="layout">
 <aside class="sidebar" aria-label="&Iacute;ndice do artigo">
 <h2>Neste artigo</h2>
-<label class="toc-label" for="toc-search">🔎 Buscar no artigo</label>
-<input class="toc-search" id="toc-search" type="search" placeholder="Buscar no artigo…  ( / )" aria-label="Buscar no artigo">
-<div class="toc-empty" id="toc-empty">Nada encontrado por aqui.</div>
+<label class="toc-label" for="toc-search">🔎 Buscar no artigo</label> <input type="search" class="toc-search" id="toc-search" aria-label="Buscar no artigo">
+<div id="toc-empty" class="toc-empty">Nada encontrado por aqui.</div>
 <ul class="toc-list">
-<li><a class="toc-link active" href="#sec-1" data-target="sec-1">1. Requisitos para a criação</a></li>
+<li><a class="toc-link active" href="#sec-1" data-target="sec-1">1. Requisitos para a cria&ccedil;&atilde;o</a></li>
 <li><a class="toc-link" href="#sec-2" data-target="sec-2">2. Acessando o gerenciamento</a></li>
-<li><a class="toc-link" href="#sec-3" data-target="sec-3">3. Definindo as permissões</a></li>
-<li><a class="toc-link" href="#sec-4" data-target="sec-4">4. Criando um novo usuário</a></li>
+<li><a class="toc-link" href="#sec-3" data-target="sec-3">3. Definindo as permiss&otilde;es</a></li>
+<li><a class="toc-link" href="#sec-4" data-target="sec-4">4. Criando um novo usu&aacute;rio</a></li>
 <li><a class="toc-link" href="#sec-5" data-target="sec-5">5. Finalizando o cadastro</a></li>
-<li><a class="toc-link" href="#sec-6" data-target="sec-6">6. Edição e manutenção</a></li>
-<li><a class="toc-link" href="#sec-7" data-target="sec-7">7. Observações importantes</a></li>
-<li><a class="toc-link" href="#sec-faq" data-target="sec-faq">Perguntas rápidas</a></li>
+<li><a class="toc-link" href="#sec-6" data-target="sec-6">6. Edi&ccedil;&atilde;o e manuten&ccedil;&atilde;o</a></li>
+<li><a class="toc-link" href="#sec-7" data-target="sec-7">7. Observa&ccedil;&otilde;es importantes</a></li>
+<li><a class="toc-link" href="#sec-faq" data-target="sec-faq">Perguntas r&aacute;pidas</a></li>
 </ul>
 </aside>
 <main class="article">
 <div class="article-header">
-<div class="breadcrumb">Base de Conhecimento &rsaquo; FCAcess &rsaquo; Usuários</div>
-<h1>Criação de Usuários – FCAcess</h1>
-<div class="meta"><span>🖥️ Sistema: FCAcess</span><span>⏱️ Leitura: ~4 min</span></div>
+<div class="breadcrumb">Base de Conhecimento &rsaquo; FCAcess &rsaquo; Usu&aacute;rios</div>
+<h1>Cria&ccedil;&atilde;o de Usu&aacute;rios &ndash; FCAcess</h1>
+<div class="meta">🖥️ Sistema: FCAcess | ⏱️ Leitura: ~4 min</div>
 </div>
 <section id="sec-1" class="reveal visible">
-<h2><span class="sec-num">1</span> Requisitos para a criação</h2>
-<p>Antes de iniciar a criação de um novo usuário no FCAcess, é necessário obter a <strong>autorização de um superior responsável</strong>, registrada por e-mail ou formalizada no próprio chamado.</p>
-<div class="alert alert-info"><strong>Importante:</strong> a criação de novos usuários não gera cobrança adicional de licença na plataforma.</div>
+<h2><span class="sec-num">1</span> Requisitos para a cria&ccedil;&atilde;o</h2>
+<p>Antes de iniciar a cria&ccedil;&atilde;o de um novo usu&aacute;rio no FCAcess, &eacute; necess&aacute;rio obter a <strong>autoriza&ccedil;&atilde;o de um superior respons&aacute;vel</strong>, registrada por e-mail ou formalizada no pr&oacute;prio chamado.</p>
+<div class="alert alert-info"><strong>Importante:</strong> a cria&ccedil;&atilde;o de novos usu&aacute;rios n&atilde;o gera cobran&ccedil;a adicional de licen&ccedil;a na plataforma.</div>
 </section>
 <section id="sec-2" class="reveal">
-<h2><span class="sec-num">2</span> Acessando o gerenciamento de usuários</h2>
+<h2><span class="sec-num">2</span> Acessando o gerenciamento de usu&aacute;rios</h2>
 <div class="stepper">
 <div class="step" data-step="1">
-<div class="step-title">Acesse o sistema FCAcess utilizando a <strong>conta de administrador</strong> (credenciais disponíveis no Cofre de Senhas) e, no menu superior, clique em <strong>Cadastros</strong>.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/01.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="0"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/01.PNG" alt="Tela inicial do FCAcess destacando o menu Cadastros">
-<figcaption>Figura 1 – Tela inicial do FCAcess destacando o menu <strong>Cadastros</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<div class="step-title">Acesse o sistema FCAcess utilizando a <strong>conta de administrador</strong> (credenciais dispon&iacute;veis no Cofre de Senhas) e, no menu superior, clique em <strong>Cadastros</strong>.</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/01.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="0"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/01.PNG" alt="Tela inicial do FCAcess destacando o menu Cadastros">
+<figcaption>Tela inicial do FCAcess destacando o menu <strong>Cadastros</strong>. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="2">
-<div class="step-title">Em seguida, selecione a opção <strong>Usuários</strong>.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/02.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="1"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/02.PNG" alt="Menu Cadastros destacando a opção Usuários">
-<figcaption>Figura 2 – Menu <strong>Cadastros</strong> destacando a opção <strong>Usuários</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<div class="step-title">Em seguida, selecione a op&ccedil;&atilde;o <strong>Usu&aacute;rios</strong>.</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/02.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="1"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/02.PNG" alt="Menu Cadastros destacando a op&ccedil;&atilde;o Usu&aacute;rios">
+<figcaption>Menu <strong>Cadastros</strong> destacando a op&ccedil;&atilde;o <strong>Usu&aacute;rios</strong>. 🔍</figcaption>
+</figure>
+</a></div>
 <div class="step" data-step="3">
-<div class="step-title">Na tela <strong>Gerenciamento de Usuários</strong>, é possível visualizar os usuários já cadastrados e consultar suas respectivas permissões.</div>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/03.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="2"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/03.PNG" alt="Janela Gerenciamento de Usuários">
-<figcaption>Figura 3 – Janela <strong>Gerenciamento de Usuários</strong>, com os usuários cadastrados e suas permissões. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</div>
+<div class="step-title">Na tela <strong>Gerenciamento de Usu&aacute;rios</strong>, &eacute; poss&iacute;vel visualizar os usu&aacute;rios j&aacute; cadastrados e consultar suas respectivas permiss&otilde;es.</div>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/03.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="2"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/03.PNG" alt="Janela Gerenciamento de Usu&aacute;rios">
+<figcaption>Janela <strong>Gerenciamento de Usu&aacute;rios</strong>, com os usu&aacute;rios cadastrados e suas permiss&otilde;es. 🔍</figcaption>
+</figure>
+</a></div>
 </div>
 </section>
 <section id="sec-3" class="reveal">
-<h2><span class="sec-num">3</span> Definindo as permissões</h2>
-<p>Antes de cadastrar o novo usuário, confirme com o gestor responsável quais permissões deverão ser concedidas:</p>
+<h2><span class="sec-num">3</span> Definindo as permiss&otilde;es</h2>
+<p>Antes de cadastrar o novo usu&aacute;rio, confirme com o gestor respons&aacute;vel quais permiss&otilde;es dever&atilde;o ser concedidas:</p>
 <div class="notes-grid">
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Permissões personalizadas:</strong> definir individualmente os acessos que o novo usuário deverá possuir.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Copiar permissões de um usuário existente:</strong> usar como referência o perfil de outro colaborador, principalmente quando ambos exercem a mesma função ou têm necessidades de acesso semelhantes.</p></div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Permiss&otilde;es personalizadas:</strong> definir individualmente os acessos que o novo usu&aacute;rio dever&aacute; possuir.</p>
 </div>
-<div class="alert alert-warn"><strong>Atenção:</strong> evite conceder permissões administrativas sem autorização. Na maioria dos casos, o usuário deverá possuir apenas os acessos necessários para desempenhar suas atividades.</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Copiar permiss&otilde;es de um usu&aacute;rio existente:</strong> usar como refer&ecirc;ncia o perfil de outro colaborador, principalmente quando ambos exercem a mesma fun&ccedil;&atilde;o ou t&ecirc;m necessidades de acesso semelhantes.</p>
+</div>
+</div>
+<div class="alert alert-warn"><strong>Aten&ccedil;&atilde;o:</strong> evite conceder permiss&otilde;es administrativas sem autoriza&ccedil;&atilde;o. Na maioria dos casos, o usu&aacute;rio dever&aacute; possuir apenas os acessos necess&aacute;rios para desempenhar suas atividades.</div>
 </section>
 <section id="sec-4" class="reveal">
-<h2><span class="sec-num">4</span> Criando um novo usuário</h2>
-<p>Na tela de gerenciamento, clique no botão <strong>(+)</strong> para iniciar o cadastro e preencha os campos solicitados:</p>
+<h2><span class="sec-num">4</span> Criando um novo usu&aacute;rio</h2>
+<p>Na tela de gerenciamento, clique no bot&atilde;o <strong>(+)</strong> para iniciar o cadastro e preencha os campos solicitados:</p>
 <div class="notes-grid">
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Nome:</strong> primeiro nome e sobrenome do colaborador.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>RG:</strong> documento de identificação.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Cargo:</strong> função exercida na empresa.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Telefone:</strong> contato do usuário.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Usuário:</strong> utilize, preferencialmente, o primeiro nome do colaborador como identificação de acesso.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Permissões:</strong> selecione entre o perfil de administrador ou as permissões personalizadas, conforme alinhado anteriormente.</p></div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Nome:</strong> primeiro nome e sobrenome do colaborador.</p>
 </div>
-<p>Caso necessário, utilize a opção <strong>Copiar permissões de outro usuário</strong>. Após preencher os dados e revisar as permissões, defina uma <strong>senha forte</strong> e, ao mesmo tempo, prática para utilização no dia a dia.</p>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/04.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="3"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/04.PNG" alt="Campos do cadastro de usuário e botão Definir senha">
-<figcaption>Figura 4 – Campos do cadastro destacando <strong>Nome, RG, Cargo, Tel, Usuário</strong> e o botão <strong>Definir senha</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-</section>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>RG:</strong> documento de identifica&ccedil;&atilde;o.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Cargo:</strong> fun&ccedil;&atilde;o exercida na empresa.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Telefone:</strong> contato do usu&aacute;rio.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Usu&aacute;rio:</strong> utilize, preferencialmente, o primeiro nome do colaborador como identifica&ccedil;&atilde;o de acesso.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Permiss&otilde;es:</strong> selecione entre o perfil de administrador ou as permiss&otilde;es personalizadas, conforme alinhado anteriormente.</p>
+</div>
+</div>
+<p>Caso necess&aacute;rio, utilize a op&ccedil;&atilde;o <strong>Copiar permiss&otilde;es de outro usu&aacute;rio</strong>. Ap&oacute;s preencher os dados e revisar as permiss&otilde;es, defina uma <strong>senha forte</strong> e, ao mesmo tempo, pr&aacute;tica para utiliza&ccedil;&atilde;o no dia a dia.</p>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/04.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="3"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/04.PNG" alt="Campos do cadastro de usu&aacute;rio e bot&atilde;o Definir senha">
+<figcaption>Campos do cadastro destacando <strong>Nome, RG, Cargo, Tel, Usu&aacute;rio</strong> e o bot&atilde;o <strong>Definir senha</strong>. 🔍</figcaption>
+</figure>
+</a></section>
 <section id="sec-5" class="reveal">
 <h2><span class="sec-num">5</span> Finalizando o cadastro</h2>
-<p>Após concluir a criação, encaminhe ao solicitante as informações de acesso do novo usuário, contendo:</p>
+<p>Ap&oacute;s concluir a cria&ccedil;&atilde;o, encaminhe ao solicitante as informa&ccedil;&otilde;es de acesso do novo usu&aacute;rio, contendo:</p>
 <div class="notes-grid">
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Nome de usuário</strong> (login).</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p><strong>Senha cadastrada.</strong></p></div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Nome de usu&aacute;rio</strong> (login).</p>
 </div>
-<div class="alert alert-warn"><strong>Segurança:</strong> certifique-se de que as credenciais sejam encaminhadas de maneira segura.</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p><strong>Senha cadastrada.</strong></p>
+</div>
+</div>
+<div class="alert alert-warn"><strong>Seguran&ccedil;a:</strong> certifique-se de que as credenciais sejam encaminhadas de maneira segura.</div>
 </section>
 <section id="sec-6" class="reveal">
-<h2><span class="sec-num">6</span> Edição e manutenção de usuários</h2>
-<p>Sempre que necessário, é possível editar as informações de um usuário existente, alterar suas permissões e redefinir sua senha. Para isso, basta acessar o gerenciamento utilizando um perfil administrador, selecionar o usuário e usar o botão <strong>Alterar senha</strong>.</p>
-<a class="figure-link" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/05.PNG" target="_blank" rel="noopener" title="Clique para ampliar a imagem"><figure class="figure" data-index="4"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/05.PNG" alt="Usuário selecionado e botão Alterar senha">
-<figcaption>Figura 5 – Usuário selecionado na lista destacando o botão <strong>Alterar senha</strong>. <span class="zoom-hint">Ampliar 🔍</span></figcaption>
-</figure></a>
-<div class="alert alert-warn"><strong>Atenção à exclusão de usuários!</strong> A exclusão de um perfil não é recomendada, pois pode comprometer o histórico de atividades realizadas por aquele usuário na plataforma. Caso seja necessário impedir que um antigo colaborador continue acessando o sistema, prefira realizar a <strong>alteração da senha</strong>, preservando o perfil e seu histórico de atividades.</div>
+<h2><span class="sec-num">6</span> Edi&ccedil;&atilde;o e manuten&ccedil;&atilde;o de usu&aacute;rios</h2>
+<p>Sempre que necess&aacute;rio, &eacute; poss&iacute;vel editar as informa&ccedil;&otilde;es de um usu&aacute;rio existente, alterar suas permiss&otilde;es e redefinir sua senha. Para isso, basta acessar o gerenciamento utilizando um perfil administrador, selecionar o usu&aacute;rio e usar o bot&atilde;o <strong>Alterar senha</strong>.</p>
+<a class="figure-link" title="Clique para ampliar a imagem" href="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/05.PNG" target="_blank" rel="noopener">
+<figure class="figure" data-index="4"><img src="https://ana-vieira-beatrizz.github.io/base-conhecimento-ti/Artigo_CriacaoUsuarios/imgs/05.PNG" alt="Usu&aacute;rio selecionado e bot&atilde;o Alterar senha">
+<figcaption>Usu&aacute;rio selecionado na lista destacando o bot&atilde;o <strong>Alterar senha</strong>. 🔍</figcaption>
+</figure>
+</a>
+<div class="alert alert-warn"><strong>Aten&ccedil;&atilde;o &agrave; exclus&atilde;o de usu&aacute;rios!</strong> A exclus&atilde;o de um perfil n&atilde;o &eacute; recomendada, pois pode comprometer o hist&oacute;rico de atividades realizadas por aquele usu&aacute;rio na plataforma. Caso seja necess&aacute;rio impedir que um antigo colaborador continue acessando o sistema, prefira realizar a <strong>altera&ccedil;&atilde;o da senha</strong>, preservando o perfil e seu hist&oacute;rico de atividades.</div>
 </section>
 <section id="sec-7" class="reveal">
-<h2><span class="sec-num">7</span> Observações importantes</h2>
+<h2><span class="sec-num">7</span> Observa&ccedil;&otilde;es importantes</h2>
 <div class="notes-grid">
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Sempre obtenha a autorização do responsável antes de criar um novo usuário.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Confirme as permissões com o gestor para evitar acessos indevidos.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Evite utilizar perfis administrativos sem necessidade.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Preserve os históricos de atividades, evitando a exclusão de usuários.</p></div>
-<div class="note-card"><div class="note-icon">&nbsp;</div><p>Mantenha as credenciais de acesso protegidas.</p></div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Sempre obtenha a autoriza&ccedil;&atilde;o do respons&aacute;vel antes de criar um novo usu&aacute;rio.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Confirme as permiss&otilde;es com o gestor para evitar acessos indevidos.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Evite utilizar perfis administrativos sem necessidade.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Preserve os hist&oacute;ricos de atividades, evitando a exclus&atilde;o de usu&aacute;rios.</p>
+</div>
+<div class="note-card">
+<div class="note-icon">&nbsp;</div>
+<p>Mantenha as credenciais de acesso protegidas.</p>
+</div>
 </div>
 </section>
 <section id="sec-faq" class="reveal">
-<h2><span class="sec-num">?</span> Perguntas rápidas</h2>
-<details class="faq-item"><summary class="faq-q"> Criar usuário novo cobra licença adicional? <span class="chevron">▾</span> </summary>
-<div class="faq-a"><div class="faq-a-inner"><p>Não. A criação de novos usuários <strong>não gera cobrança adicional</strong> de licença na plataforma.</p></div></div>
+<h2><span class="sec-num">?</span> Perguntas r&aacute;pidas</h2>
+<details class="faq-item">
+<summary class="faq-q">Criar usu&aacute;rio novo cobra licen&ccedil;a adicional? <span class="chevron">▾</span></summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>N&atilde;o. A cria&ccedil;&atilde;o de novos usu&aacute;rios <strong>n&atilde;o gera cobran&ccedil;a adicional</strong> de licen&ccedil;a na plataforma.</p>
+</div>
+</div>
 </details>
-<details class="faq-item"><summary class="faq-q"> Posso copiar as permissões de outro colaborador? <span class="chevron">▾</span> </summary>
-<div class="faq-a"><div class="faq-a-inner"><p>Pode, usando a opção <strong>Copiar permissões de outro usuário</strong> — principalmente quando ambos exercem a mesma função. Mesmo assim, confirme as permissões com o gestor responsável.</p></div></div>
+<details class="faq-item">
+<summary class="faq-q">Posso copiar as permiss&otilde;es de outro colaborador? <span class="chevron">▾</span></summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>Pode, usando a op&ccedil;&atilde;o <strong>Copiar permiss&otilde;es de outro usu&aacute;rio</strong> &mdash; principalmente quando ambos exercem a mesma fun&ccedil;&atilde;o. Mesmo assim, confirme as permiss&otilde;es com o gestor respons&aacute;vel.</p>
+</div>
+</div>
 </details>
-<details class="faq-item"><summary class="faq-q"> Um colaborador saiu. Posso excluir o usuário dele? <span class="chevron">▾</span> </summary>
-<div class="faq-a"><div class="faq-a-inner"><p>Não é recomendado: a exclusão pode comprometer o histórico de atividades. Prefira <strong>alterar a senha</strong> do perfil, preservando o usuário e seu histórico.</p></div></div>
+<details class="faq-item">
+<summary class="faq-q">Um colaborador saiu. Posso excluir o usu&aacute;rio dele? <span class="chevron">▾</span></summary>
+<div class="faq-a">
+<div class="faq-a-inner">
+<p>N&atilde;o &eacute; recomendado: a exclus&atilde;o pode comprometer o hist&oacute;rico de atividades. Prefira <strong>alterar a senha</strong> do perfil, preservando o usu&aacute;rio e seu hist&oacute;rico.</p>
+</div>
+</div>
 </details>
 </section>
 </main></div>
@@ -826,7 +889,7 @@
 <div id="lb-caption" class="lb-caption"></div>
 <div id="lb-counter" class="lb-counter"></div>
 </div>
-<div class="tech-toast" id="tech-toast" role="status" aria-live="polite"></div>
+<div id="tech-toast" class="tech-toast" role="status" aria-live="polite"></div>
 <p>
 <script>
     const progressBar = document.getElementById('progress-bar');
