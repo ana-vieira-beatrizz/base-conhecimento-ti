@@ -14,4 +14,7 @@ Artigos da base de conhecimento do FCAcess, organizados por pasta:
 - `Artigo_ArquivamentoOutlook/` — artigo "Arquivamento de e-mails para Arquivo Morto – Outlook Classic"
   - `codigo.html` — código do artigo (colar no CMS)
   - `imgs/` — imagens do artigo (01.PNG a 09.PNG)
+- `Artigo_MaquinaLenta/` — artigo "O que fazer quando o cliente relata lentidão no computador?"
+  - `codigo.html` — código do artigo (colar no CMS)
+  - `imgs/` — imagens do artigo (01.PNG a 14.PNG)
 - `LOGO` — logo usada no cabeçalho dos artigos
