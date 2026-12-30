@@ -85,18 +85,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    #progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #0284c7, #22d3ee, #7dd3fc);
-      z-index: 1000;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
-      transition: width 0.08s linear;
-    }
-
     .topbar {
       position: sticky;
       top: 0;
@@ -601,7 +589,6 @@
     #tech-canvas{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55}
     .cursor-glow{position:fixed;left:0;top:0;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .35s ease;background:radial-gradient(circle,rgba(34,211,238,.13),rgba(14,165,233,.05) 42%,transparent 68%);transform:translate(-50%,-50%)}
     body.tech-pointer .cursor-glow{opacity:1}
-    .progress-pill{position:fixed;right:18px;top:74px;z-index:120;font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--accent);background:rgba(9,22,44,.82);border:1px solid var(--border-strong);border-radius:999px;padding:5px 10px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(2,8,23,.35)}
     .article-header h1{background:linear-gradient(92deg,#fff 8%,#bae6fd 38%,var(--accent) 62%,#fff 92%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShine 7s ease-in-out infinite}
     @keyframes titleShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
     .sidebar,.article,.note-card{position:relative}
@@ -626,8 +613,8 @@
     .tech-toast.show{opacity:1;transform:translate(-50%,0)}
     .lightbox img{transition:transform .3s ease;cursor:zoom-in}
     .lightbox img.zoomed{transform:scale(1.65);cursor:zoom-out}
-    @media (pointer:coarse){.cursor-glow{display:none}.progress-pill{top:auto;bottom:76px}}
-    @media print{.topbar,.sidebar,#back-to-top,#progress-bar,#tech-canvas,.cursor-glow,.progress-pill,.zoom-hint{display:none!important}body{background:#fff;color:#111}.layout{display:block;margin:0;padding:0}.article{box-shadow:none;border:0;padding:0}section,.reveal{opacity:1!important;transform:none!important}p{color:#333}}
+    @media (pointer:coarse){.cursor-glow{display:none}}
+    @media print{.topbar,.sidebar,#back-to-top,#tech-canvas,.cursor-glow,.zoom-hint{display:none!important}body{background:#fff;color:#111}.layout{display:block;margin:0;padding:0}.article{box-shadow:none;border:0;padding:0}section,.reveal{opacity:1!important;transform:none!important}p{color:#333}}
 
     @media print{
       .top-actions{display:none!important}
@@ -651,7 +638,6 @@
     .meta span{display:inline-flex!important;align-items:center!important;padding:4px 11px!important;border-radius:999px!important}
     .toc-search{width:100%!important;box-sizing:border-box!important;color:var(--text)!important;background:#041024!important;border:1px solid var(--border)!important;padding:9px 11px!important;margin:2px 0 12px!important}
     .toc-search::placeholder{color:#93b5d6!important;opacity:1!important}
-    .progress-pill{top:auto!important;bottom:78px!important;right:22px!important}
     .figure img{width:100%!important;height:auto!important;display:block!important;margin:0!important}
     section{scroll-margin-top:24px!important}
     @media (max-width:900px){
@@ -694,7 +680,6 @@
     @keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(34,211,238,.25))}50%{filter:drop-shadow(0 0 14px rgba(34,211,238,.55))}}
     @media (prefers-reduced-motion: reduce){.topbar::after,.live-dot::after,.brand-logo{animation:none!important}}
   </style>
-<div id="progress-bar"></div>
 <p><canvas id="tech-canvas" aria-hidden="true"></canvas></p>
 <div class="cursor-glow" aria-hidden="true">&nbsp;</div>
 <div id="progress-pill" class="progress-pill" aria-hidden="true">0%</div>
@@ -855,7 +840,6 @@
 <div id="tech-toast" class="tech-toast" role="status" aria-live="polite"></div>
 <p>
 <script>
-    const progressBar = document.getElementById('progress-bar');
     const backToTop = document.getElementById('back-to-top');
     const sections = Array.from(document.querySelectorAll('main section[id]'));
     const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
@@ -915,8 +899,6 @@
     function syncScroll() {
       const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      progressBar.style.width = progress + '%';
       backToTop.classList.toggle('show', scrollTop > 320);
 
       if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
@@ -1032,128 +1014,6 @@
         });
       }
 
-      /* Progresso + seções lidas */
-      const pill = document.getElementById('progress-pill');
-      const readSet = new Set();
-      const paintProgress = () => {
-        if (!pill) return;
-        const pct = Math.round(parseFloat(progressBar.style.width) || 0);
-        pill.textContent = pct + '% · ' + readSet.size + '/' + sections.length + ' lidas';
-      };
-      const readObs = new IntersectionObserver(entries => {
-        entries.forEach(en => {
-          if (en.isIntersecting) {
-            readSet.add(en.target.id);
-            en.target.classList.add('read');
-            const link = tocLinks.find(l => l.dataset.target === en.target.id);
-            if (link) link.classList.add('done');
-            paintProgress();
-          }
-        });
-      }, { threshold: 0.35 });
-      sections.forEach(sec => readObs.observe(sec));
-      window.addEventListener('scroll', () => requestAnimationFrame(paintProgress), { passive: true });
-      paintProgress();
-
-      /* FAQ: abre um por vez */
-      document.querySelectorAll('.faq-q').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.faq-item.open').forEach(item => {
-            if (item !== btn.parentElement) { item.classList.remove('open'); item.removeAttribute('open'); }
-          });
-        });
-      });
-
-      /* Lightbox: zoom no clique + deslizar no celular */
-      let touchX = null;
-      lbImg.addEventListener('click', () => lbImg.classList.toggle('zoomed'));
-      lightbox.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-      lightbox.addEventListener('touchend', e => {
-        if (touchX === null) return;
-        const dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 48) openLightbox(currentIdx + (dx < 0 ? 1 : -1));
-        touchX = null;
-      }, { passive: true });
-      const _open = openLightbox;
-      openLightbox = function(idx){ lbImg.classList.remove('zoomed'); _open(idx); };
-
-
-      if (true) return; /* leve: sem glow/tilt/partículas no CMS */
-
-      /* Brilho que segue o mouse + spotlight nos cards (1 update por frame) */
-      if (finePointer) {
-        const glow = document.querySelector('.cursor-glow');
-        let raf = null, mx = 0, my = 0;
-        document.addEventListener('pointermove', e => {
-          mx = e.clientX; my = e.clientY;
-          document.body.classList.add('tech-pointer');
-          if (raf) return;
-          raf = requestAnimationFrame(() => {
-            raf = null;
-            if (glow) glow.style.transform = `translate(${mx - 230}px, ${my - 230}px)`;
-            document.querySelectorAll('.sidebar,.article,.note-card').forEach(card => {
-              const r = card.getBoundingClientRect();
-              if (mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom) {
-                card.style.setProperty('--mx', ((mx - r.left) / r.width * 100) + '%');
-                card.style.setProperty('--my', ((my - r.top) / r.height * 100) + '%');
-              }
-            });
-          });
-        }, { passive: true });
-
-        /* Tilt 3D suave nas figuras e cards */
-        document.querySelectorAll('.figure,.note-card').forEach(el => {
-          el.addEventListener('pointermove', e => {
-            const r = el.getBoundingClientRect();
-            const rx = ((e.clientY - r.top) / r.height - .5) * -4;
-            const ry = ((e.clientX - r.left) / r.width - .5) * 5;
-            el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
-          });
-          el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-        });
-      }
-
-      /* Partículas conectadas: poucas, pausam com a aba oculta */
-      const canvas = document.getElementById('tech-canvas');
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let W, H, pts = [], running = true;
-        const resize = () => {
-          W = canvas.width = innerWidth;
-          H = canvas.height = innerHeight;
-          const n = Math.min(46, Math.floor(W / 34));
-          pts = Array.from({ length: n }, () => ({
-            x: Math.random() * W, y: Math.random() * H,
-            vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32
-          }));
-        };
-        const tick = () => {
-          if (!running) return;
-          ctx.clearRect(0, 0, W, H);
-          for (const p of pts) {
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > W) p.vx *= -1;
-            if (p.y < 0 || p.y > H) p.vy *= -1;
-            ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, 7);
-            ctx.fillStyle = 'rgba(125,211,252,.75)'; ctx.fill();
-          }
-          for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-            const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx*dx + dy*dy;
-            if (d2 < 150*150) {
-              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-              ctx.strokeStyle = `rgba(56,189,248,${(1 - Math.sqrt(d2)/150) * .16})`;
-              ctx.stroke();
-            }
-          }
-          requestAnimationFrame(tick);
-        };
-        resize(); tick();
-        addEventListener('resize', resize, { passive: true });
-        document.addEventListener('visibilitychange', () => {
-          running = !document.hidden;
-          if (running) tick();
-        });
-      }
     })();
 </script>
 </p>
